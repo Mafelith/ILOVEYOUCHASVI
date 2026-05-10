@@ -3,7 +3,7 @@
 <head>
     <script src="https://kit.fontawesome.com/a14ae32021.js" crossorigin="anonymous"></script>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>This one is for my ibuprofen</title>
+    <title>THIS ONE IS FOR MY IBUPROFEN</title>
     
     <style>
         #wheelContainer {
@@ -12,7 +12,7 @@
             align-items: center;
             margin: 80px auto 50px;
             padding-top: 40px;
-            border-top: 1px solid rgba(255,105,180,0.2); /* Optional separator */
+            border-top: 1px solid rgba(255,105,180,0.2);
         }
 
         #wheel{
@@ -46,6 +46,7 @@
             font-weight: bold;
             text-align: center;
             animation: popup 0.5s ease;
+            max-width: 300px;
         }
 
         @keyframes popup{
@@ -91,11 +92,10 @@
 
 <body>
     <!-- Flower Music Button -->
-<div id="musicButton">
-    <button id="flowerBtn">🌸</button>
-    <audio id="bgMusic" src="music.mp3" loop></audio>
-</div>
-
+    <div id="musicButton">
+        <button id="flowerBtn">🌸</button>
+        <audio id="bgMusic" src="music.mp3" loop></audio>
+    </div>
 
     <div id="mainDiv">
         <div id="content">
@@ -143,18 +143,14 @@
                     </div>
                 </div>
             </div>
-
         </div>
     </div>
 
     <!-- Wheel at the very bottom -->
     <div id="wheelContainer">
         <img src="wheel.png" id="wheel" alt="Love Wheel">
-        <button id="spinBtn">😝spin your wretched fate😝</button>
-        <div id="resultPopup">
-            YOU'RE GONNA WIN TODAY🤭
-        
-        </div>
+        <button id="spinBtn">😝 spin your wretched fate 😝</button>
+        <div id="resultPopup"></div>
     </div>
 
     <script type="text/javascript">
@@ -205,7 +201,7 @@
         });
     </script>
 
-    <!-- Wheel Spin Script -->
+    <!-- Wheel Spin Script with 15 outcomes -->
     <script>
         const wheel = document.getElementById("wheel");
         const spinBtn = document.getElementById("spinBtn");
@@ -213,22 +209,56 @@
         
         let spinning = false;
 
+        // 15 different loving/funny messages
+        const messages = [
+            "YOU ARE MY FAV NOTIFICATION",
+            "YOU ARE GONNA WIN TODAY",
+            "YOU LOOK SO PRETTY TODAY NO EVERYDAY",
+            "I LOVE TALKING WITH YOU",
+            "Even after all this time?’ ‘Always.'",
+            "I will spend my unlucky days knowing im lucky everday i get to spend eith you",
+            "fck astrology ik our compatibility is 100",
+            "YOU LOOK SO EATABLE",
+            "WHAT I WOULDN'T GIVE TO SEE YOU TODAY",
+            "the ibuprofen misses its headaches",
+            "MOIST VAGINA BY NIRVANA",
+            "the love i have for you is the stupid romcom love",
+            "WISH I COULD FALL ASLEEP DRUNK ON YOUR PRETTY FACE",
+            "the sun is a propaganda varchasvi is the hottest",
+            "it is impossible to manufacture or imitate love"
+        ];
+
         spinBtn.addEventListener("click", () => {
             if (spinning) return;
             spinning = true;
             
             resultPopup.style.display = "none";
             
-            let randomSpin = 3600 + Math.floor(Math.random() * 2000);
+            // Random big spin
+            const randomSpin = 3600 + Math.floor(Math.random() * 2000);
             
             wheel.style.transition = "transform 4s cubic-bezier(0.25, 0.1, 0.25, 1)";
             wheel.style.transform = `rotate(${randomSpin}deg)`;
             
+            // Pick random message
+            const randomIndex = Math.floor(Math.random() * messages.length);
+            const selectedMessage = messages[randomIndex];
+            
             setTimeout(() => {
+                resultPopup.innerHTML = selectedMessage;
                 resultPopup.style.display = "block";
                 spinning = false;
+                
+                // Optional: reset wheel position after showing result (so next spin starts from current position)
+                setTimeout(() => {
+                    wheel.style.transition = "none";
+                    wheel.style.transform = `rotate(${randomSpin % 360}deg)`;
+                }, 100);
             }, 4200);
         });
     </script>
 </body>
-</html>
+                </html>
+        
+
+    
